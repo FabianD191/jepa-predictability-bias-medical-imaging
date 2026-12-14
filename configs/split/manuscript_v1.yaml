@@ -1,0 +1,5 @@
+# Manuscript cohort membership and epoch budget.
+id: manuscript_v1
+sampling_metadata: ${site.sampling_metadata}
+epoch_presentations: 95806
+online_probe_root: ${site.online_probe_hr_root}

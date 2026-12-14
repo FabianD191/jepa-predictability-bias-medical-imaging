@@ -1,0 +1,18 @@
+{
+  "output_root": "results/evaluation/checks",
+  "checkpoint": "checkpoints/tap-jepa-full.pt",
+  "stage4": "data/model-cache",
+  "sampling_metadata": "data/sampling-metadata.parquet",
+  "foundation": "data/spatial",
+  "atlas_pack": "data/evaluation/manuscript/packs/abdomen_atlas_mini",
+  "rex_pack": "data/packs/rexgroundingct",
+  "results": "results/evaluation",
+  "intervention_cache": "data/analysis/interventions",
+  "recovery_features": "data/analysis/recovery-features",
+  "recovery_extraction_contract": "results/evaluation/recovery-extraction/analysis_contract.json",
+  "configuration_checkpoints": {
+    "A0": "outputs/checkpoints/A0-l1-context16/production-end-of-cooldown.pt",
+    "A1": "outputs/checkpoints/A1-l1-context32/production-end-of-cooldown.pt",
+    "A2": "outputs/checkpoints/A2-half-mse-context16/production-end-of-cooldown.pt"
+  }
+}

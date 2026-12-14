@@ -1,0 +1,16 @@
+# Vol-JEPA (NeuroVFM) CT settings: 20% context ratio with 20% patch dropout,
+# giving a realised visible-context fraction near the paper's CT median of 15.1%.
+context_ratio: 0.20
+context_dropout: 0.20
+
+# Two block/crop modes plus multiscale blocks. Keep the fourth share at zero
+# to retain the production RNG draw sequence.
+mode_shares: [0.45, 0.35, 0.20, 0.0]
+
+# Block sizes are fractions of each volume's own token-grid extent, so every mode
+# behaves identically across patient sizes and token sizes.
+large_block_scale: [0.45, 0.90]
+multiscale_inplane_buckets: [[0.0, 0.2], [0.2, 0.5], [0.5, 0.7]]
+multiscale_depth_scale: [0.0, 1.0]
+maximum_blocks: 256
+cross_slab_gap_patches: 2

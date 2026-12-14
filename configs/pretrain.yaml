@@ -1,0 +1,99 @@
+defaults:
+  # ViT-B with native CT inputs and 24 mm isotropic tokens.
+  - data: native_ct
+  - model: vit_b
+  - mask: default
+  - optim: production
+  - slurm: h200_32gpu
+  - site: local
+  - split: manuscript_v1
+  - _self_
+
+seed: 20260729
+resume: true
+run:
+  name: ${oc.env:CTJEPA_RUN_NAME,vitb-hr24-production}
+
+runtime:
+  max_steps: null
+  deterministic: true
+  # Schedules are presentation-based and therefore world-size invariant, so a
+  # checkpoint taken at one GPU count can continue at another. Per-rank RNG
+  # streams are re-derived rather than restored when this is enabled.
+  allow_world_size_change: false
+  # Must exceed the slowest rank-0-only operation (online probe, checkpoint
+  # write): the other ranks wait inside a collective while it runs.
+  collective_timeout_seconds: 1800
+
+profiling:
+  enabled: false
+  data_path: unspecified
+  detailed_timing: false
+
+paths:
+  # The sampling metadata contains acquisition, patient,
+  # reconstruction and split fields. It is an external data artifact, not code.
+  sampling_metadata: ${split.sampling_metadata}
+  index: ${data.cache_root}/index.parquet
+  stage4_root: ${data.cache_root}
+  checkpoints: ${site.checkpoint_root}/${run.name}
+  log: ${site.repo_root}/logs/${run.name}.jsonl
+
+# The split profile is part of the resume-critical data configuration. The
+# membership digest is filled from the selected sidecar before checkpointing.
+data:
+  epoch_presentations: ${split.epoch_presentations}
+  online_probe_root: ${split.online_probe_root}
+  split_policy_id: ${split.id}
+  split_membership_digest: null
+
+logging:
+  wandb: false
+  wandb_mode: offline
+  project: tap-ct-jepa
+  log_every_steps: 10
+  monitor_every_steps: 10
+  probe_every_steps: 1500
+
+checkpoint:
+  # HR24 sustains roughly three seconds per step, so this is a recoverable
+  # checkpoint about every 25 minutes.
+  steps: 512
+  keep_last: 3
+  # A second full copy on every instantaneous-loss improvement doubles
+  # checkpoint I/O and is a weak selection criterion for self-supervised runs.
+  keep_best: false
+  early_steps: [200]
+  milestone_fractions: [0.25, 0.50, 0.75, 1.0]
+  requeue: true
+  signal_file: null
+
+monitor:
+  alarm_action: warn
+  # Must outlast warmup (~2050 steps at 32 GPUs), otherwise the geometric
+  # collapse indicators fire on normal early-training contraction.
+  grace_steps: 2048
+  trend_windows: 20
+
+probe:
+  enabled: true
+  manifest: ${data.online_probe_root}/probe_manifest.parquet
+  labels: ${data.online_probe_root}/organ-labels.bin
+  organ_names: [liver, spleen, kidney_left, kidney_right, pancreas, stomach, aorta, lung_left, lung_right, adrenal_gland_left, adrenal_gland_right, colon, duodenum, esophagus, bladder]
+  tokens_per_scan: 512
+  linear_steps: 100
+  secondary_every_steps: 6000
+
+distributed:
+  overlap_gradient_reduction: true
+  bucket_bytes: 104857600
+  rank: ${oc.env:RANK,0}
+  world_size: ${oc.env:WORLD_SIZE,1}
+  local_rank: ${oc.env:LOCAL_RANK,0}
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

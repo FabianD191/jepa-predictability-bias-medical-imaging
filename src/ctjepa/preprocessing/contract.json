@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "preprocess_version": "ct-canonical-v0.2.4",
+  "geometry": {
+    "orientation": "RAS",
+    "canonical_spacing_mm": [
+      1.0,
+      1.0,
+      1.5
+    ],
+    "image_interpolation_order": 1,
+    "annotation_interpolation_order": 0,
+    "array_axis_order": "zyx"
+  },
+  "intensity": {
+    "hu_clip": [
+      -1024,
+      3071
+    ],
+    "invalid_below_hu": -1024,
+    "invalid_replacement_hu": -1000
+  },
+  "body_mask": {
+    "threshold_hu": -500,
+    "close_radius_mm": 3.0,
+    "table_disconnect_erosion_mm": 6.0,
+    "fill_holes_per_slice": true,
+    "keep_largest_3d_component": true
+  },
+  "qc": {
+    "min_z_extent_mm": 100.0,
+    "min_original_slices": 20,
+    "max_original_z_spacing_mm": 5.0,
+    "max_original_inplane_spacing_mm": 2.0,
+    "min_original_inplane_matrix": 128,
+    "foreground_fraction_range": [
+      0.05,
+      0.98
+    ],
+    "global_hu_median_range": [
+      -1000.0,
+      500.0
+    ],
+    "body_hu_median_range": [
+      -500.0,
+      500.0
+    ],
+    "max_nonfinite_fraction": 0.0
+  },
+  "splits": {
+    "ssl_ratios": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "seed": "ct-canonical-split-v1",
+    "algorithm": "sha256_threshold_v1"
+  },
+  "datasets": {
+    "ct_rate": {
+      "annotation": {
+        "schema_id": "totalsegmentator_total_v2_7_0",
+        "representation": "dense_multilabel",
+        "dtype": "uint8",
+        "lung_label_ids": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "dicom_geometry": {}
+    },
+    "abdomen_atlas_mini": {
+      "annotation": {
+        "schema_id": "abdomenatlas3mini_masks_v1",
+        "representation": "bitpacked_multilabel",
+        "dtype": "uint8",
+        "structure_count": 44
+      },
+      "dicom_geometry": {}
+    },
+    "merlin": {
+      "annotation": {
+        "schema_id": "merlinplus_masks_v1",
+        "representation": "bitpacked_multilabel",
+        "dtype": "uint8",
+        "structure_count": 44
+      },
+      "dicom_geometry": {}
+    },
+    "nlst": {
+      "annotation": {},
+      "dicom_geometry": {
+        "max_orientation_deviation": 0.0001,
+        "max_inplane_position_drift_mm": 0.5,
+        "max_spacing_relative_deviation": 0.05
+      }
+    },
+    "custom": {
+      "annotation": {}
+    }
+  }
+}

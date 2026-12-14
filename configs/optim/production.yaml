@@ -1,0 +1,26 @@
+# Peak LR is calibrated at this many global volumes per optimizer step. 467 is
+# the measured mean global batch of the validated 32-GPU configuration (8 nodes
+# x 4 H200, token_budget 48000, maximum_volumes 16), so the scaling rule is a
+# no-op there and only takes effect when the world size differs.
+nominal_reference_volumes: 467
+# none | linear | sqrt. sqrt keeps the per-step size conservative when the batch
+# grows: at 96 GPUs the global batch is ~1388 volumes, which linear scaling would
+# take to 3.0e-3 but sqrt takes to 1.7e-3.
+lr_scaling: sqrt
+# total | main. "total" runs the cosine across main+cooldown so the final 40
+# epochs still learn instead of sitting at minimum_lr.
+lr_decay_horizon: total
+# none | linear. The EMA teacher updates once per optimizer step, so its data
+# horizon scales with the global batch; linear keeps it constant in
+# presentations across GPU counts. A no-op at nominal_reference_volumes.
+ema_scaling: linear
+peak_lr: 0.001
+minimum_lr: 0.000001
+warmup_fraction: 0.05
+weight_decay_start: 0.04
+weight_decay_end: 0.4
+ema_start: 0.9995
+ema_end: 1.0
+foreground_beta: 0.1
+main_epochs: 200
+cooldown_epochs: 40

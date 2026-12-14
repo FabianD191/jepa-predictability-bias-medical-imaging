@@ -1,0 +1,4 @@
+{
+  "replicates": 99999,
+  "conditional_scope": "Grouped rank regression conditional on fixed recurrence maps."
+}

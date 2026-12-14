@@ -1,0 +1,6 @@
+canonical_root: ${oc.env:CTJEPA_CANONICAL_ROOT,data/canonical}
+model_cache_root: ${oc.env:CTJEPA_MODEL_CACHE,data/model-cache}
+sampling_metadata: ${oc.env:CTJEPA_SAMPLING_METADATA,data/sampling-metadata.parquet}
+checkpoint_root: ${oc.env:CTJEPA_CHECKPOINT_ROOT,outputs/checkpoints}
+online_probe_hr_root: ${oc.env:CTJEPA_ONLINE_PROBE_HR_ROOT,data/online-probe}
+repo_root: ${oc.env:CTJEPA_OUTPUT_ROOT,outputs}

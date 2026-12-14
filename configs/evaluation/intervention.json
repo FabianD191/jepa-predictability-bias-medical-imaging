@@ -1,0 +1,21 @@
+{
+  "format": "ctjepa-e6-refined-contract-v1",
+  "status": "frozen",
+  "numerical_tolerances": {
+    "identity_token_l1": 1e-07,
+    "token_l1_order": 1e-05,
+    "fp32_delta": 1e-05
+  },
+  "scope": {
+    "atlas": [
+      "kidney_lesion",
+      "liver_lesion"
+    ],
+    "rex": [
+      "2a",
+      "2b",
+      "2c",
+      "2d"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tap-jepa"
+version = "1.0.0"
+description = "TAP-JEPA: CT representation learning and manuscript analyses"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "MIT"
+dependencies = ["numpy>=1.26,<3", "pyarrow>=19,<21", "zstandard==0.23.0", "PyYAML==6.0.2"]
+
+[project.optional-dependencies]
+model = ["torch==2.7.1", "hydra-core==1.3.2", "omegaconf==2.3.0"]
+preprocessing = ["nibabel==5.3.2", "scipy>=1.15.3,<=1.17.1", "pydicom==3.0.1", "SimpleITK==2.5.0"]
+evaluation = ["scikit-learn==1.7.1", "scipy==1.17.1", "matplotlib==3.10.3", "nibabel==5.3.2", "umap-learn==0.5.9.post2", "pandas==2.2.3"]
+flash = ["flash-attn==2.7.3"]
+test = ["pytest==8.1.1"]
+
+[project.scripts]
+ctjepa-prepare = "ctjepa.preprocessing.cli:main"
+ctjepa-train = "ctjepa.cli.train:main"
+ctjepa-encode = "ctjepa.inference:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ctjepa*"]
+
+[tool.setuptools.package-data]
+"ctjepa.preprocessing" = ["*.json", "*.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

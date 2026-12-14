@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use TAP-JEPA, please cite our ICLR 2027 paper."
+title: "TAP-JEPA: The Predictability Bias of Joint-Embedding Predictive Learning in Medical Imaging"
+type: software
+license: MIT
+authors:
+  - family-names: Drexel
+    given-names: Fabian
+  - family-names: Kainz
+    given-names: Bernhard
+  - family-names: Kather
+    given-names: Jakob N.
+  - family-names: Rueckert
+    given-names: Daniel
+  - family-names: Adams
+    given-names: Lisa C.
+  - family-names: Bressem
+    given-names: Keno K.
+  - family-names: Bercea
+    given-names: Cosmin I.
+preferred-citation:
+  type: conference-paper
+  title: "The Predictability Bias of Joint-Embedding Predictive Learning in Medical Imaging"
+  authors:
+    - family-names: Drexel
+      given-names: Fabian
+    - family-names: Kainz
+      given-names: Bernhard
+    - family-names: Kather
+      given-names: Jakob N.
+    - family-names: Rueckert
+      given-names: Daniel
+    - family-names: Adams
+      given-names: Lisa C.
+    - family-names: Bressem
+      given-names: Keno K.
+    - family-names: Bercea
+      given-names: Cosmin I.
+  conference:
+    name: International Conference on Learning Representations (ICLR)
+  collection-title: International Conference on Learning Representations (ICLR)
+  year: 2027
+  notes: To appear
+  url: "https://arxiv.org/abs/2610.13237"

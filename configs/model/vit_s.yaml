@@ -1,0 +1,8 @@
+variant: vit_s
+activation_checkpointing: false
+predictor_width: 384
+predictor_depth: 6
+predictor_heads: 6
+token_bucket_multiple: null
+compile_blocks: false
+gathered_patch_embed: false

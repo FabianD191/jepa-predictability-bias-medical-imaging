@@ -1,0 +1,24 @@
+# Native 1.0 x 1.0 x 1.5 mm cache with 24 mm isotropic tokens.
+alpha: 0.5
+patient_cap: 2
+epoch_presentations: 95806
+token_budget: 48000
+maximum_volumes: 16
+workers: 12
+prefetch_factor: 2
+ram_buffer_volumes: 0
+augmentation: true
+affine_convention: xyz_correct
+patch_size_zyx: [16, 24, 24]
+spacing_xyz: [1.0, 1.0, 1.5]
+maximum_extent_mm: 480.0
+allow_oversize_singletons: false
+cache_variant: stage4_hr
+
+
+cache_root: ${site.model_cache_root}
+online_probe_root: ${site.online_probe_hr_root}
+
+# RoPE coordinate unit in mm. Held fixed across token sizes so the 48-960 mm
+# frequency ladder stays physical and models remain mutually comparable.
+rope_unit_mm: 24.0
